@@ -1,0 +1,9 @@
+torch>=2.1
+einops
+easydict
+omegaconf
+numpy
+huggingface_hub
+# Mamba2 kernels (install after torch; must match your CUDA / torch build)
+causal-conv1d>=1.4.0
+mamba-ssm==2.2.4

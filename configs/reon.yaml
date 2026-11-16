@@ -1,0 +1,25 @@
+model:
+  class_name: model.reon.REON
+  d: 768
+  image_size: 256
+  patch_size: 8
+
+  # Pose estimator
+  pose_block_order: [M, M, T, M, M, T, M, M, T, M, M, T]
+  # Pose mapper (number of linear layers)
+  pose_mapper_n_layer: 8
+  # History fusion module
+  history_fusion_block_order: [M, M, M, M, M, M, M, M, M, M, M, M, M, M, M, M]
+  # View refinement module
+  refinement_block_order: [M, M, T, M, M, T, M, M, T, M, M, T]
+
+  # M: bidirectional Mamba2 block (row / column scan alternated by layer index)
+  mamba:
+    d_state: 64
+    d_conv: 4
+    expand: 2
+    output_concat: false   # forward / backward outputs are merged by addition
+
+  # T: Transformer block
+  transformer:
+    d_head: 64
